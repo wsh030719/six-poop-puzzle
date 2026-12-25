@@ -37,7 +37,7 @@ ul{text-align:left;color:var(--dim);margin:14px 0 0;padding-left:20px}li{margin:
 <style>
 #load{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;background:radial-gradient(circle at 50% 35%,#2a1b5e,#05030d 70%);transition:opacity .5s}
 #load.off{opacity:0;pointer-events:none}
-#load .ph{display:flex;align-items:flex-end;justify-content:center;gap:12px;animation:bob 1s ease-in-out infinite alternate}
+#load .ph{display:flex;align-items:flex-end;justify-content:center;gap:12px}
 #load img{width:min(40vw,210px);max-height:45vh;object-fit:contain;animation:bob 1s ease-in-out infinite alternate}
 #load img+img{animation-delay:-1s}
 #load .bs{display:flex;gap:10px}
@@ -119,7 +119,10 @@ body.land.onl .tb{pointer-events:auto}
 </div></div>
 
 <div id="load">
-  <div class="ph" style="font-size:110px;line-height:1.2">💩</div>
+  <div class="ph">
+    <img src="1.png" alt="" onerror="this.remove()">
+    <img src="2.png" alt="" onerror="this.remove()">
+  </div>
   <div class="bs">
     <i style="background:#ff3b55"></i>
     <i style="background:#2f8dff;animation-delay:-.1s"></i>
@@ -127,7 +130,7 @@ body.land.onl .tb{pointer-events:auto}
     <i style="background:#ffc21f;animation-delay:-.3s"></i>
     <i style="background:#b24dff;animation-delay:-.4s"></i>
   </div>
-  <b>똥 만드는 중..</b>
+  <b>우성민이 똥 만드는 중..</b>
 </div>
 
 <script>
