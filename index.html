@@ -141,6 +141,19 @@ kbd{font:700 12px/1 system-ui;background:var(--panel-border);border-radius:6px;p
 .keys span{display:block;line-height:1.85}
 .touch-tip{display:none;margin-top:14px;padding:10px 14px;border-radius:14px;background:var(--ghost);border:1px solid var(--ghost-border);font-size:13px;color:var(--dim)}
 
+/* 봇 난이도 선택 카드 */
+.bot-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.bot-opt{width:100%;min-height:66px;padding:12px 16px;border-radius:18px;background:var(--ghost);border:1.5px solid var(--ghost-border);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-weight:700}
+.bot-opt .bo-left{display:flex;align-items:center;gap:12px}
+.bot-opt .bo-ico{font-size:28px;line-height:1}
+.bot-opt .bo-name{font-size:17px;line-height:1.2;display:block}
+.bot-opt .bo-desc{font-size:13px;font-weight:400;color:var(--dim);display:block;margin-top:2px}
+.bot-opt .bo-tag{font-size:12px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.bot-opt.easy .bo-tag{background:#22c55e28;color:#22c55e}
+.bot-opt.normal .bo-tag{background:#f59e0b28;color:#f59e0b}
+.bot-opt.hard .bo-tag{background:#ef444428;color:#ef4444}
+.bot-opt.hard{border-color:#ef444444}
+
 ul{text-align:left;color:var(--dim);margin:14px 0 0;padding-left:20px;font-size:14px}
 li{margin:7px 0}li b{color:var(--ink)}
 
@@ -226,11 +239,12 @@ body.land.loc .p1{right:max(6px,env(safe-area-inset-right))}
 <div id="watchBanner"><span class="live">LIVE</span><span id="watchText">관전 중</span></div>
 
 <div class="ov" id="menu"><div class="card">
-  <div class="badge">💩 모바일 최적화 · 온라인 대전 · 실시간 관전</div>
+  <div class="badge">💩 봇 대전 · 온라인 대전 · 실시간 관전</div>
   <h1>6똥 퍼즐 💩</h1>
   <p>같은 색 똥 6개를 이으면 사라져요.<br>모양을 만들어 이으면 상대에게 똥폭탄을 던집니다!</p>
   <div class="row">
-    <button id="mOnline">🌐 온라인 대전 · 관전</button>
+    <button class="w" id="mBot">🤖 봇과 대전</button>
+    <button id="mOnline">🌐 온라인 · 관전</button>
     <button class="b" id="mLocal">👥 한 기기에서 둘이</button>
     <button class="g" id="mHelp">📖 규칙 보기</button>
   </div>
@@ -238,8 +252,28 @@ body.land.loc .p1{right:max(6px,env(safe-area-inset-right))}
     <div class="p1"><b>1P (왼쪽)</b><span><kbd>A</kbd><kbd>D</kbd> 이동</span><span><kbd>S</kbd> 빨리 내리기</span><span><kbd>W</kbd> 한 번에 떨어뜨리기</span><span><kbd>F</kbd> 좌회전 <kbd>V</kbd> 우회전</span></div>
     <div class="p2"><b>2P (오른쪽)</b><span><kbd>←</kbd><kbd>→</kbd> 이동</span><span><kbd>↓</kbd> 빨리 내리기</span><span><kbd>↑</kbd> 한 번에 떨어뜨리기</span><span><kbd>K</kbd> 좌회전 <kbd>L</kbd> 우회전</span></div>
   </div>
-  <p style="font-size:13px">온라인에서는 두 가지 키를 다 쓸 수 있고 <kbd>스페이스바</kbd>로 바로 떨어뜨릴 수 있어요. 게임패드도 지원합니다.</p>
+  <p style="font-size:13px">봇 대전·온라인에서는 두 가지 키를 다 쓸 수 있고 <kbd>스페이스바</kbd>로 바로 떨어뜨릴 수 있어요. 게임패드도 지원합니다.</p>
   <div class="touch-tip">💡 대형 반투명 터치 패드가 자동 활성화됩니다. 이동 버튼(◀ ▶ ▼)은 손가락을 밀어 부드럽게 전환할 수 있어요!</div>
+</div></div>
+
+<div class="ov" id="bot" hidden><div class="card">
+  <h2>🤖 봇과 대전</h2>
+  <p>혼자서 연습하거나 고수 똥봇과 한판 붙어 보세요!</p>
+  <div class="bot-list">
+    <button class="bot-opt easy" id="bEasy">
+      <span class="bo-left"><span class="bo-ico">🌱</span><span><span class="bo-name">순한 똥봇</span><span class="bo-desc">느긋하게 움직이며 기본 6개 연결 위주예요</span></span></span>
+      <span class="bo-tag">쉬움</span>
+    </button>
+    <button class="bot-opt normal" id="bNormal">
+      <span class="bo-left"><span class="bo-ico">💩</span><span><span class="bo-name">보통 똥봇</span><span class="bo-desc">색을 잘 모으고 틈틈이 기술 공격을 날려요</span></span></span>
+      <span class="bo-tag">보통</span>
+    </button>
+    <button class="bot-opt hard" id="bHard">
+      <span class="bo-left"><span class="bo-ico">🔥</span><span><span class="bo-name">매운 똥봇</span><span class="bo-desc">헥사곤·피라미드·연쇄·공격 상쇄까지 노려요!</span></span></span>
+      <span class="bo-tag">어려움</span>
+    </button>
+  </div>
+  <div class="row"><button class="g" id="bBack">돌아가기</button></div>
 </div></div>
 
 <div class="ov" id="help" hidden><div class="card">
@@ -289,7 +323,7 @@ body.land.loc .p1{right:max(6px,env(safe-area-inset-right))}
 
 <div class="ov" id="end" hidden><div class="card">
   <h2 id="eTitle"></h2><p id="eMsg"></p>
-  <div class="row"><button id="eAgain">한 판 더</button><button class="g" id="eMenu">메뉴로</button></div>
+  <div class="row"><button id="eAgain">한 판 더</button><button class="w" id="eDiff" hidden>난이도 변경</button><button class="g" id="eMenu">메뉴로</button></div>
 </div></div>
 
 <div id="load">
@@ -677,7 +711,7 @@ const SixBall = (() => {
 </script>
 <script>
 {
-const { Board, Duel, CFG, LINE, COLS, H3 } = SixBall;
+const { Board, Duel, CFG, LINE, ROWS, COLS, H3, rowY, key, valid, SHAPES } = SixBall;
 const $ = id => document.getElementById(id);
 const store = { get(k, d) { try { return localStorage.getItem('six.' + k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('six.' + k, v); } catch {} } };
 const COL = [['#ff3b55', '#7d0620', '#ffc2c9'], ['#2f8dff', '#06297f', '#bfe0ff'], ['#27d36b', '#04552a', '#c5ffd9'], ['#ffc21f', '#8a4a00', '#fff1b8'], ['#b24dff', '#43068a', '#ebcdff']];
@@ -767,10 +801,10 @@ function computeLayout() {
   body.style.setProperty('--lh-loc', lhLoc + 'px');
   body.classList.toggle('port', port);
   body.classList.toggle('land', !port);
-  body.classList.toggle('onl', mode === 'online');
+  body.classList.toggle('onl', mode === 'online' || mode === 'bot');
   body.classList.toggle('loc', mode === 'local');
 
-  if (port && mode === 'online' && isTouch) {
+  if (port && (mode === 'online' || mode === 'bot') && isTouch) {
     /* 세로 온라인: 내 보드는 시원하게 크게, 상대 미니 보드는 좌측 하단(반투명 패드 뒤까지 넉넉하게) */
     const availH = H - topSafe - ph * 0.86;
     U = Math.min(W / 14.0, availH / 14.4);
@@ -1117,7 +1151,7 @@ function drawBoard(s, v, t, label) {
     text(label, nx, ny + 3 * bu, bu * 0.72, edge);
     text(`${wins[s]}승`, nx, ny + 3.95 * bu, bu * 0.6, null, 0.9);
 
-    if (!isTouch && mode !== 'watch' && (s === 0 || mode !== 'online')) (s ? ['K', 'L'] : ['F', 'V']).forEach((k, i) => {
+    if (!isTouch && mode !== 'watch' && (s === 0 || (mode !== 'online' && mode !== 'bot'))) (s ? ['K', 'L'] : ['F', 'V']).forEach((k, i) => {
       const y = ny + (5.5 + i * 2) * bu, on = performance.now() - spun[s][i] < 180, r = bu * 0.34, ax = nx - bu * 0.62, d = i ? 1 : -1;
       const baseInk = light ? '#17132e' : '#ffffff';
       const hiCol = light ? '#f59e0b' : '#ffe04a';
@@ -1154,10 +1188,231 @@ function drawBoard(s, v, t, label) {
   }
 }
 
+/* ───────── 똥봇 AI (프레임 분산 시뮬레이션 → 모바일 렉 ZERO!) ───────── */
+const BOT_CFG = {
+  easy:   { name: '순한 똥봇', short: '순한봇', xs: [1, 2, 3, 4, 5, 6, 7, 8, 9], batch: 10, think: 0.50, rotCd: 0.14, hardProb: 0,    softProb: 0.42, noise: 190, shapes: 0, chain: false, nextBonus: false },
+  normal: { name: '보통 똥봇', short: '보통봇', xs: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9], batch: 12, think: 0.22, rotCd: 0.085, hardProb: 0.65, softProb: 0.92, noise: 42, shapes: 1, chain: false, nextBonus: false },
+  hard:   { name: '매운 똥봇', short: '매운봇', xs: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9], batch: 16, think: 0.07, rotCd: 0.055, hardProb: 0.96, softProb: 1.0,  noise: 6,  shapes: 2, chain: true,  nextBonus: true  },
+};
+const DEG60 = Math.PI / 3;
+const NEIGH = [[0, 2], [0, -2], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+const ROT_STEPS = [0, 1, 2, 3, -2, -1];
+
+class SixBot {
+  constructor(board, diff = 'normal') {
+    this.board = board;
+    this.diff = diff;
+    this.cfg = BOT_CFG[diff] || BOT_CFG.normal;
+    this.pid = 0;
+    this.cands = [];
+    this.ci = 0;
+    this.best = null;
+    this.bestScore = -1e12;
+    this.wait = 0;
+    this.rotLeft = 0;
+    this.rotCd = 0;
+    this.dropWait = 0;
+    this.stuck = 0;
+    this.lastX = 5;
+    this.useHard = false;
+    this.useSoft = false;
+  }
+
+  evalMove(tx, k) {
+    const src = this.board, cfg = this.cfg;
+    const sim = new Board(1);
+    sim.uid = src.uid + 100;
+    for (const [kk, b] of src.grid) {
+      sim.grid.set(kk, { id: b.id, c: b.c, x: b.X / 2, y: rowY(b.r), v: 0, pts: [], ox: 0, oy: 0, rot: 0, st: 1, r: b.r, X: b.X, grp: null });
+    }
+    const p = src.piece;
+    sim.piece = { x: tx, y: LINE + 1.95, a: k * DEG60, rot: 0, cs: p.cs.slice(), ids: [1, 2, 3], lock: 0, contact: false };
+    try {
+      sim.pushOut(sim.piece, 4);
+      sim.piece.y = sim.dropY(sim.piece);
+      sim.release(CFG.terminal);
+    } catch { return -1e9; }
+
+    let score = (Math.random() - 0.5) * cfg.noise;
+    const m1 = sim.findMatches();
+    const hasInc = src.incoming.length > 0;
+    let totalCleared = 0;
+
+    const scoreTechs = (techs, mult = 1) => {
+      for (const t of techs) {
+        score += (t.type === 'hex' ? 9200 : t.type === 'pyr' ? 7200 : 6100) * mult;
+        if (hasInc) score += 5200 * mult;
+      }
+    };
+
+    if (m1.balls.length) {
+      totalCleared += m1.balls.length;
+      if (m1.techs.length) scoreTechs(m1.techs, 1);
+      for (const b of m1.balls) sim.grid.delete(key(b.r, b.X));
+      for (const b of sim.grid.values()) { b.x = b.X / 2; b.y = rowY(b.r); b.pts = []; b.v = 0; }
+      try { sim.loosen(); } catch { return -1e9; }
+      if (cfg.chain) {
+        const m2 = sim.findMatches();
+        if (m2.balls.length) {
+          totalCleared += m2.balls.length;
+          score += 520 + m2.balls.length * 40;
+          if (m2.techs.length) scoreTechs(m2.techs, 1.15);
+          for (const b of m2.balls) sim.grid.delete(key(b.r, b.X));
+        }
+      }
+    }
+
+    /* 보드 높이·생존·인접 뭉침 평가 */
+    let maxR = 0, deadN = 0, heightPen = 0, adj = 0;
+    const byColor = [[], [], [], [], []];
+    for (const b of sim.grid.values()) {
+      if (b.r >= ROWS) deadN++;
+      if (b.r > maxR) maxR = b.r;
+      heightPen += b.r * b.r;
+      if (b.r >= 8) heightPen += (b.r - 7) * 26;
+      byColor[b.c].push(b);
+      for (let i = 0; i < 3; i++) {
+        const nr = b.r + NEIGH[i][0], nX = b.X + NEIGH[i][1];
+        if (valid(nr, nX)) {
+          const nb = sim.grid.get(key(nr, nX));
+          if (nb && nb.c === b.c) adj++;
+        }
+      }
+    }
+    if (deadN > 0) return -100000 - deadN * 5000 - maxR * 100;
+
+    /* 일반 6매치: 높을수록 생존 가치가 크고, 낮을 때는 기술 각 만들기를 더 선호 */
+    if (totalCleared > 0 && !m1.techs.length) {
+      score += (maxR >= 6 ? 900 : 210) + totalCleared * 28;
+    }
+
+    score += adj * (cfg.shapes ? 22 : 34);
+    score -= heightPen * 3.4 + maxR * 22;
+
+    /* 막힌 구멍 페널티 */
+    let holes = 0;
+    for (let r = 0; r < Math.min(maxR, ROWS - 1); r++) {
+      for (let X = (r & 1) ? 2 : 1; X <= 19; X += 2) {
+        if (!sim.grid.has(key(r, X)) && sim.grid.has(key(r + 1, X - 1)) && sim.grid.has(key(r + 1, X + 1))) holes++;
+      }
+    }
+    score -= holes * 46;
+
+    /* 기술 모양(헥사곤·피라미드·스트레이트) 완성 임박 보너스! */
+    if (cfg.shapes > 0) {
+      const nextSet = cfg.nextBonus && src.next ? new Set(src.next) : null;
+      const checked = new Set();
+      for (let c = 0; c < 5; c++) {
+        const list = byColor[c];
+        if (list.length < 3) continue;
+        const hasNext = nextSet && nextSet.has(c);
+        for (const q of list) {
+          for (let si = 0; si < SHAPES.length; si++) {
+            const s = SHAPES[si];
+            const sig = (si << 14) | (c << 10) | key(q.r, q.X);
+            if (checked.has(sig)) continue;
+            checked.add(sig);
+            let match = 0, blocked = false;
+            for (let j = 0; j < 6; j++) {
+              const nr = q.r + s.cells[j][0], nX = q.X + s.cells[j][1];
+              if (!valid(nr, nX) || nr >= ROWS) { blocked = true; break; }
+              const cell = sim.grid.get(key(nr, nX));
+              if (cell) {
+                if (cell.c === c) match++;
+                else { blocked = true; break; }
+              }
+            }
+            if (blocked || match < 3) continue;
+            const mul = s.type === 'hex' ? 1.2 : s.type === 'pyr' ? 1.08 : 1.0;
+            if (match === 5) score += (hasNext ? 820 : 620) * mul;
+            else if (match === 4) score += (cfg.shapes > 1 ? 210 : 150) * mul;
+            else if (cfg.shapes > 1 && match === 3) score += 42 * mul;
+          }
+        }
+      }
+    }
+    return score;
+  }
+
+  step(dt) {
+    const b = this.board, p = b.piece;
+    if (b.phase !== 'ctrl' || !p) {
+      b.input.move = 0; b.input.soft = false; this.pid = 0;
+      return;
+    }
+    if (p.ids[0] !== this.pid) {
+      this.pid = p.ids[0];
+      this.cands = [];
+      for (const x of this.cfg.xs) for (let k = 0; k < 6; k++) this.cands.push([x, k]);
+      this.ci = 0; this.best = { x: 5, k: 0 }; this.bestScore = -1e12;
+      this.wait = this.cfg.think * (0.75 + Math.random() * 0.5);
+      this.rotLeft = 0; this.rotCd = 0; this.dropWait = 0.045;
+      this.stuck = 0; this.lastX = p.x;
+      this.useHard = Math.random() < this.cfg.hardProb;
+      this.useSoft = Math.random() < this.cfg.softProb;
+      b.input.move = 0; b.input.soft = false;
+    }
+
+    /* 프레임당 소량만 평가해서 렉 원천 차단 */
+    if (this.ci < this.cands.length) {
+      const end = Math.min(this.cands.length, this.ci + this.cfg.batch);
+      for (; this.ci < end; this.ci++) {
+        const [tx, k] = this.cands[this.ci];
+        const sc = this.evalMove(tx, k);
+        if (sc > this.bestScore) { this.bestScore = sc; this.best = { x: tx, k }; }
+      }
+      if (this.ci >= this.cands.length) {
+        this.rotLeft = ROT_STEPS[this.best.k];
+      }
+      return;
+    }
+
+    if (this.wait > 0) { this.wait -= dt; return; }
+
+    /* 목표 각도 회전 */
+    if (this.rotLeft !== 0) {
+      this.rotCd -= dt;
+      if (this.rotCd <= 0) {
+        const dir = this.rotLeft > 0 ? -1 : 1;
+        b.rotate(dir);
+        spun[1][dir > 0 ? 1 : 0] = performance.now();
+        this.rotLeft -= Math.sign(this.rotLeft);
+        this.rotCd = this.cfg.rotCd;
+      }
+    }
+
+    /* 목표 X로 부드럽게 이동 */
+    const dx = this.best.x - p.x;
+    if (Math.abs(dx) > 0.06) {
+      b.input.move = Math.max(-1, Math.min(1, dx * 3.2));
+      if (Math.abs(p.x - this.lastX) < 0.004) this.stuck += dt;
+      else { this.stuck = 0; this.lastX = p.x; }
+    } else {
+      b.input.move = 0;
+      this.stuck = 0;
+    }
+
+    const aligned = this.rotLeft === 0 && Math.abs(p.rot) < 0.05 && Math.abs(dx) < 0.09;
+    if (aligned || this.stuck > 0.25) {
+      b.input.move = 0;
+      if (this.useHard && this.stuck <= 0.25 && !p.contact) {
+        this.dropWait -= dt;
+        if (this.dropWait <= 0) b.hardDrop();
+      } else {
+        b.input.soft = this.useSoft || this.stuck > 0.25;
+      }
+    } else {
+      b.input.soft = false;
+    }
+  }
+}
+
 /* ───────── 경기 & 관전 상태 ───────── */
 const spun = [[0, 0], [0, 0]];
 let B = [null, null], D = [null, null], wins = [0, 0], count = 0, paused = false, result = null, resultAt = 0;
 let net = null, remote = null, watchR = [null, null], watchWait = false, specCount = 0;
+let bot = null, botDiff = store.get('botDiff', 'normal');
+if (!BOT_CFG[botDiff]) botDiff = 'normal';
 let readyMe = false, readyYou = false;
 const SPAWNHUE = [235, 285, 150, 330, 28, 200];
 
@@ -1186,7 +1441,7 @@ function updateNetBadge() {
 }
 
 function updatePlayClass() {
-  const play = (mode === 'local' || mode === 'online') && !activeOv;
+  const play = (mode === 'local' || mode === 'online' || mode === 'bot') && !activeOv;
   document.body.classList.toggle('play', play);
   if (!play) releaseAllTouch();
 }
@@ -1220,7 +1475,7 @@ function duelFx(s) {
 }
 
 function begin(seed) {
-  parts = []; pops = []; result = null; remote = mode === 'online' ? new Remote() : null; held.fill(false); paused = false;
+  parts = []; pops = []; result = null; remote = mode === 'online' ? new Remote() : null; bot = null; held.fill(false); paused = false;
   for (const s of mode === 'online' ? [0] : [0, 1]) {
     const fx = fxFor(s);
     B[s] = new Board(seed, (n, d) => {
@@ -1235,6 +1490,7 @@ function begin(seed) {
     D[s] = new Duel(B[s], mode === 'online' ? m => net && net.send(m) : m => D[1 - s].recv(m), duelFx(s));
   }
   if (mode === 'online') { B[1] = D[1] = null; }
+  if (mode === 'bot' && B[1]) { bot = new SixBot(B[1], botDiff); }
   count = 3.2; show(null); computeLayout(); updateNetBadge();
 }
 
@@ -1256,15 +1512,18 @@ function finish(loser) {
   setTimeout(() => {
     if (!result || mode === 'watch') return;
     readyMe = false; const w = 1 - result.loser;
-    $('eTitle').textContent = result.draw ? '무승부!' : mode === 'online' ? (w === 0 ? '이겼어요! 🎉' : '졌어요 💩') : `${w + 1}P 승리! 🎉`;
-    $('eMsg').textContent = mode === 'online' ? `나 ${wins[0]} : ${wins[1]} 상대` : `1P ${wins[0]} : ${wins[1]} 2P`;
-    $('eAgain').disabled = false; $('eAgain').textContent = '한 판 더'; show('end');
+    const bn = BOT_CFG[botDiff];
+    $('eTitle').textContent = result.draw ? '무승부!' : mode === 'online' ? (w === 0 ? '이겼어요! 🎉' : '졌어요 💩') : mode === 'bot' ? (w === 0 ? `${bn.short} 격파! 🎉` : `${bn.name} 승리 💩`) : `${w + 1}P 승리! 🎉`;
+    $('eMsg').textContent = mode === 'online' ? `나 ${wins[0]} : ${wins[1]} 상대` : mode === 'bot' ? `나 ${wins[0]} : ${wins[1]} ${bn.short}` : `1P ${wins[0]} : ${wins[1]} 2P`;
+    $('eAgain').disabled = false; $('eAgain').textContent = '한 판 더';
+    $('eDiff').hidden = mode !== 'bot';
+    show('end');
   }, 2300);
 }
 
 function show(id) {
   activeOv = id;
-  for (const k of ['menu', 'help', 'online', 'end']) $(k).hidden = k !== id;
+  for (const k of ['menu', 'help', 'online', 'bot', 'end']) $(k).hidden = k !== id;
   if (id === 'online') { $('oErr').style.color = ''; $('oErr').textContent = ''; }
   updatePlayClass();
 }
@@ -1274,7 +1533,7 @@ function toMenu() {
     if (net.host) net.broadcastSpec({ t: 'sclose', msg: '호스트가 방을 닫았어요.' });
     net.close(); net = null;
   }
-  mode = 'menu'; B = [null, null]; D = [null, null]; remote = null; watchR = [null, null]; watchWait = false; specCount = 0;
+  mode = 'menu'; B = [null, null]; D = [null, null]; remote = null; bot = null; watchR = [null, null]; watchWait = false; specCount = 0;
   result = null; wins = [0, 0]; count = 0; parts = []; pops = [];
   show('menu'); computeLayout(); updateNetBadge();
 }
@@ -1573,18 +1832,19 @@ function shareUrl(param, code) {
 /* ───────── 조작 (키보드 + 게임패드 + 대형 반투명 터치 패드) ───────── */
 const KEYS = [{ KeyA: 0, KeyD: 1, KeyS: 2, KeyW: 3, KeyF: 4, KeyV: 5 }, { ArrowLeft: 0, ArrowRight: 1, ArrowDown: 2, ArrowUp: 3, KeyK: 4, KeyL: 5, Comma: 4, Period: 5 }];
 const EXTRA = { Space: 3 }, held = new Array(12).fill(false), last = [0, 0], pads = [{}, {}];
-const playing = () => (mode === 'local' || mode === 'online') && !result && !paused && count <= 0;
+const playing = () => (mode === 'local' || mode === 'online' || mode === 'bot') && !result && !paused && count <= 0;
+const isSingle = () => mode === 'online' || mode === 'bot';
 function act(s, a) { if (!B[s] || !playing()) return; if (a === 3) B[s].hardDrop(); if (a === 4 || a === 5) { spun[s][a - 4] = performance.now(); B[s].rotate(a === 4 ? -1 : 1); } }
-function keymap(code) { for (const s of [0, 1]) if (code in KEYS[s]) return [mode === 'online' ? 0 : s, KEYS[s][code], s * 6 + KEYS[s][code]]; if (mode === 'online' && code in EXTRA) return [0, EXTRA[code], -1]; return null; }
+function keymap(code) { for (const s of [0, 1]) if (code in KEYS[s]) return [isSingle() ? 0 : s, KEYS[s][code], s * 6 + KEYS[s][code]]; if (isSingle() && code in EXTRA) return [0, EXTRA[code], -1]; return null; }
 
 addEventListener('keydown', e => {
   wake(); if (e.target.tagName === 'INPUT') return;
-  if (e.code === 'Escape' && mode === 'local' && !result) { paused = !paused; return; }
+  if (e.code === 'Escape' && (mode === 'local' || mode === 'bot') && !result) { paused = !paused; return; }
   const k = keymap(e.code); if (!k || mode === 'menu' || mode === 'watch') return; e.preventDefault(); if (e.repeat) return;
   if (k[2] >= 0) held[k[2]] = true; if (k[1] < 2) last[k[0]] = k[1] ? 1 : -1; if (k[1] > 2) act(k[0], k[1]);
 });
 addEventListener('keyup', e => { const k = keymap(e.code); if (k && k[2] >= 0) held[k[2]] = false; });
-addEventListener('blur', () => { held.fill(false); releaseAllTouch(); if (mode === 'local' && !result && count <= 0) paused = true; });
+addEventListener('blur', () => { held.fill(false); releaseAllTouch(); if ((mode === 'local' || mode === 'bot') && !result && count <= 0) paused = true; });
 addEventListener('pointerdown', wake);
 
 /* 터치 패드 생성 (직접 입력 연결로 Synthetic KeyboardEvent 오버헤드 제거!) */
@@ -1664,12 +1924,12 @@ function setTouchHold(id, b) {
 
 function inputs() {
   const list = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
-  for (const s of [0, 1]) {
+  for (const s of isSingle() ? [0] : [0, 1]) {
     if (!B[s]) continue;
     let L = held[s * 6], R = held[s * 6 + 1], S = held[s * 6 + 2];
-    if (mode === 'online') { L ||= held[6]; R ||= held[7]; S ||= held[8]; }
+    if (isSingle()) { L ||= held[6]; R ||= held[7]; S ||= held[8]; }
     let mv = L && R ? last[s] : L ? -1 : R ? 1 : 0;
-    const p = mode === 'online' ? list[0] : list[s];
+    const p = isSingle() ? list[0] : list[s];
     if (p) {
       const b = i => !!(p.buttons[i] && p.buttons[i].pressed), ax = p.axes[0] || 0, ay = p.axes[1] || 0, o = pads[s];
       if (!mv) mv = b(14) ? -1 : b(15) ? 1 : Math.abs(ax) > 0.22 ? Math.max(-1, Math.min(1, (ax - Math.sign(ax) * 0.22) / 0.7)) : 0;
@@ -1696,6 +1956,7 @@ function tick() {
     if (Math.ceil(count) !== a && a <= 3 && count > 0) SFX.count();
     if (count <= 0) { SFX.go(); for (const b of B) b && b.start(); }
   } else {
+    if (mode === 'bot' && bot && !result) bot.step(dt);
     for (const s of [0, 1]) if (B[s] && (!result || B[s].dead)) B[s].advance(dt);
   }
   if (mode === 'online') sendSnap(now);
@@ -1708,7 +1969,7 @@ function frame() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   drawBack(t);
 
-  const names = mode === 'online' ? ['나', '상대'] : mode === 'watch' ? ['호스트', '도전자'] : ['1P', '2P'];
+  const names = mode === 'online' ? ['나', '상대'] : mode === 'bot' ? ['나', BOT_CFG[botDiff].short] : mode === 'watch' ? ['호스트', '도전자'] : ['1P', '2P'];
   for (const s of [0, 1]) {
     let v = null;
     if (mode === 'watch') v = watchR[s] ? watchR[s].view() : null;
@@ -1769,6 +2030,12 @@ tap('bTheme', () => applyTheme(isLight() ? 'dark' : 'light'));
 tap('bMenu', toMenu);
 tap('mHelp', () => show('help'));
 tap('hBack', () => show('menu'));
+tap('mBot', () => show('bot'));
+tap('bBack', () => show('menu'));
+const startBot = d => { botDiff = d; store.set('botDiff', d); mode = 'bot'; wins = [0, 0]; begin(newSeed()); };
+tap('bEasy', () => startBot('easy'));
+tap('bNormal', () => startBot('normal'));
+tap('bHard', () => startBot('hard'));
 tap('mLocal', () => { mode = 'local'; wins = [0, 0]; begin(newSeed()); });
 tap('mOnline', () => { pick(true); show('online'); });
 tap('oBack', toMenu);
@@ -1791,8 +2058,9 @@ tap('oCopyJoin', () => net && net.code && copyText(shareUrl('join', net.code), '
 tap('oCopyWatch', () => net && net.code && copyText(shareUrl('watch', net.code), '관전 링크 복사됨!'));
 
 tap('eMenu', toMenu);
+tap('eDiff', () => show('bot'));
 tap('eAgain', () => {
-  if (mode === 'local') return begin(newSeed());
+  if (mode === 'local' || mode === 'bot') return begin(newSeed());
   readyMe = true; net.send({ t: 'again' });
   $('eAgain').disabled = true; $('eAgain').textContent = '상대를 기다리는 중…';
   if (readyYou && net.host) startRound();
