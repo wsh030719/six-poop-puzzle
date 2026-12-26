@@ -759,7 +759,11 @@ const SixBall = (() => {
           const up = d => [s.r + 1, s.X + d], lat = d => [s.r, s.X + 2 * d];
           let pick = a > 0.505 ? [lat(side), up(side), up(-side)] : [up(side), up(-side), lat(side), lat(-side)];
           pick = pick.filter(open);
-          if (!pick.length) pick = [[s.r + 2, s.X]];
+          if (!pick.length) {
+            let rr = s.r + 2;
+            while (this.has(rr, s.X)) rr += 2;
+            pick = [[rr, s.X]];
+          }
           cell = pick[0];
           if (!probe && a < 0.25 && pick.length > 1 && pick[1][0] === s.r + 1) {
             const m = this.route(b, pick[0][0] === 0 ? cx : pick[0][1] / 2, rowY(pick[0][0]), pick[0], null, true), n = this.route(b, pick[1][1] / 2, rowY(pick[1][0]), pick[1], null, true);
@@ -773,18 +777,25 @@ const SixBall = (() => {
         }
         const [r, X] = cell;
         if (this.stable(r, X)) return { pts, len, r, X };
-        const L = X === 1 || this.has(r - 1, X - 1), R = X === 19 || this.has(r - 1, X + 1);
-        if (L && !R && mates && open([r, X + 2]) && (X + 2 === 19 || this.has(r - 1, X + 3)) && mates.some(m => Math.abs(m.x - x - 1) < 0.02 && Math.abs(m.y - y) < 0.05)) return { pts, len, r, X };
+        const L = this.has(r - 1, X - 1), R = this.has(r - 1, X + 1);
+        if (L && !R && mates && open([r, X + 2]) && this.has(r - 1, X + 3) && mates.some(m => Math.abs(m.x - x - 1) < 0.02 && Math.abs(m.y - y) < 0.05)) return { pts, len, r, X };
         if (L !== R) { dir = L ? 1 : -1; cell = [r - 1, X + dir]; go(cell[1] / 2, rowY(r - 1), CFG.rollSpeed); }
         else cell = null;
       }
-      throw new Error('route');
+      /* 안전 폴백: 예외 발생으로 게임 루프가 멈추지 않도록 가장 가까운 빈 칸에 안착 */
+      let fr = Math.max(0, Math.round((cy - 0.5) / H3)), fX = Math.max(1, Math.min(19, Math.round(cx * 2)));
+      if (((fX ^ fr) & 1) === 0) fX += fX < 19 ? 1 : -1;
+      while (this.has(fr, fX)) fr += 2;
+      go(fX / 2, rowY(fr), CFG.rollSpeed);
+      return { pts, len, r: fr, X: fX };
     }
     launch(list, fromCell) {
       list.sort((a, b) => Math.abs(a.y - b.y) > 0.01 ? a.y - b.y : a.x - b.x);
       list.forEach((b, i) => {
         const p = this.route(b, b.x, b.y, fromCell ? [b.r, b.X] : null, list.slice(i + 1), false);
-        b.pts = p.pts; b.r = p.r; b.X = p.X; b.st = 1; this.grid.set(key(p.r, p.X), b); this.movers.push(b);
+        b.r = p.r; b.X = p.X; b.st = 1; this.grid.set(key(p.r, p.X), b);
+        if (p.pts.length) { b.pts = p.pts; this.movers.push(b); }
+        else { b.pts = []; b.x = p.X / 2; b.y = rowY(p.r); b.v = 0; b.grp = null; }
       });
     }
     stepMovers(dt) {
@@ -1416,7 +1427,7 @@ function drawBoard(s, v, t, label) {
   for (const [, c, x, y, st, rot] of v.balls) {
     const X = px(s, x), Y = py(s, y); if (Y < -bu) continue;
     if (st === 0) { drawBall(X, Y, c, rot, 1, 1, bu); continue; }
-    if (st === 3) { drawGlow(X, Y, c, 1.4, 0.45 * v.u, bu); if (v.u < 0.6) drawRing(X, Y, c, 0.4 + v.u, v.u, bu); else drawBall(X, Y, c, 0, 1, (v.u - 0.6) * 2.5, bu); continue; }
+    if (st === 3) { const u = Math.max(0, Math.min(1, v.u)); drawGlow(X, Y, c, 1.4, 0.45 * u, bu); if (u < 0.6) drawRing(X, Y, c, 0.4 + u, u, bu); else drawBall(X, Y, c, 0, 1, Math.min(1, (u - 0.6) * 2.5), bu); continue; }
     const end = tech ? 0.8 : 0.45;
     if (v.u < end) { drawBall(X, Y, c, rot, 1, 1, bu); drawGlow(X, Y, c, st === 2 ? 1.9 : 1.4, st === 2 ? 0.72 + 0.25 * blink : tech ? 0.3 + 0.38 * blink : v.u * 1.5, bu); }
     else { const q = (v.u - end) / (1 - end); drawRing(X, Y, c, 1 - q * 0.55, 1, bu); drawGlow(X, Y, c, 1.1, 0.45 * (1 - q), bu); }
@@ -1713,7 +1724,10 @@ function duelFx(s) {
         if (net && net.host) net.broadcastSpec({ t: 'sduel', s: 0, n: 'cancel' });
       }
     }
-    if (n === 'incoming') SFX.incoming();
+    if (n === 'incoming') {
+      SFX.incoming();
+      if (mode === 'online' && s === 0 && d && d.c !== undefined) bolt(1, d.c, 0.15);
+    }
   };
 }
 
